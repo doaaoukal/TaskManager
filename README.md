@@ -258,6 +258,40 @@ For additional implementation details and development decisions, see:
     <img src="https://img.shields.io/badge/Project-Repository-2EA44F?style=for-the-badge&logo=github&logoColor=white" />
   </a>
 </p>
+## ☁️ Production Deployment
+
+The Task Manager application was successfully deployed to an AWS EC2 virtual machine running Ubuntu 24.04 LTS.
+
+### 🌐 Production URL
+
+The application is publicly accessible at:
+
+**http://13.48.27.213:8000/tasks**
+
+### 🖥️ Deployment Environment
+
+| Component | Details |
+|---|---|
+| Cloud Provider | Amazon Web Services (AWS) |
+| Service | Amazon EC2 |
+| Operating System | Ubuntu 24.04 LTS |
+| Containerization | Docker |
+| Orchestration | Docker Compose |
+| Web Server | Nginx |
+
+### 🚀 Deployment
+
+The application was deployed using Docker Compose. The following services were started successfully:
+
+- Laravel Application
+- Go Backend API
+- Nginx Web Server
+
+All main application containers were verified as running successfully on the EC2 instance.
+
+The production deployment was tested by accessing the application through the EC2 public IP address.
+
+
 
 ---
 
