@@ -1,8 +1,18 @@
 # 🚀 Task Manager – Dockerized Application
 
-\<p align="center">   \<strong>A Task Management Web Application built with Laravel, Go, and Docker.\</strong>   \<br>   A containerized application demonstrating REST API integration, multi-container orchestration, and CI/CD automation. \</p>
+\<p align="center">
+&#x20; \<strong>A Task Management Web Application built with Laravel, Go, and Docker.\</strong>
+&#x20; \<br>
+&#x20; A containerized application demonstrating REST API integration, multi-container orchestration, and CI/CD automation.
+\</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Laravel-Framework-FF2D20?style=for-the-badge&logo=laravel&logoColor=white](https://img.shields.io/badge/Laravel-Framework-FF2D20?style=for-the-badge\&logo=laravel\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white](https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge\&logo=php\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Go-Backend-00ADD8?style=for-the-badge&logo=go&logoColor=white](https://img.shields.io/badge/Go-Backend-00ADD8?style=for-the-badge\&logo=go\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/GitHub_Actions-CI/CD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white](https://img.shields.io/badge/GitHub_Actions-CI/CD-2088FF?style=for-the-badge\&logo=githubactions\&logoColor=white)" /> \</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Laravel-Framework-FF2D20?style=for-the-badge&logo=laravel&logoColor=white](https://img.shields.io/badge/Laravel-Framework-FF2D20?style=for-the-badge\&logo=laravel\&logoColor=white)" alt="Laravel" />
+&#x20; \<img src="[https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white](https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge\&logo=php\&logoColor=white)" alt="PHP" />
+&#x20; \<img src="[https://img.shields.io/badge/Go-Backend-00ADD8?style=for-the-badge&logo=go&logoColor=white](https://img.shields.io/badge/Go-Backend-00ADD8?style=for-the-badge\&logo=go\&logoColor=white)" alt="Go" />
+&#x20; \<img src="[https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)" alt="Docker" />
+&#x20; \<img src="[https://img.shields.io/badge/GitHub_Actions-CI/CD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white](https://img.shields.io/badge/GitHub_Actions-CI/CD-2088FF?style=for-the-badge\&logo=githubactions\&logoColor=white)" alt="GitHub Actions" />
+\</p>
 
 ---
 
@@ -228,7 +238,7 @@ The application was tested through the following steps:
 
 ## 📚 Documentation
 
-For additional implementation details and development decisions, see:
+For additional implementation details and deployment challenges, see:
 
 📄 [docs/notes.md](docs/notes.md)
 
@@ -262,7 +272,17 @@ The application is publicly accessible at:
 
 The application was deployed on the EC2 instance using Docker Compose.
 
-The following services were started and verified successfully:
+The deployment process included:
+
+1. Connecting to the EC2 instance using SSH.
+2. Verifying Git, Docker, and Docker Compose installations.
+3. Cloning the GitHub repository onto the VPS.
+4. Building the application Docker images.
+5. Starting the application services using Docker Compose.
+6. Verifying that all main application containers were running.
+7. Accessing the application through the EC2 public IP address.
+
+The following services were successfully deployed:
 
 - Laravel Application (`taskmanager-app`)
 - Go Backend API (`taskmanager-go`)
@@ -270,11 +290,11 @@ The following services were started and verified successfully:
 
 All three main application containers were verified as running on the EC2 instance.
 
-The production deployment was tested by accessing the application through the EC2 public IP address. The Task Manager interface loaded successfully, and task management operations were tested.
+The production deployment was tested by accessing the application through its public URL. The Task Manager interface loaded successfully, and task management operations were tested.
 
 ### 📸 Deployment Screenshots
 
-Deployment evidence is available in the following repository directory:
+Deployment evidence is available in:
 
 [`docs/screenshots/`](docs/screenshots/)
 
@@ -290,7 +310,7 @@ The screenshots include:
 
 ## 👩‍💻 Author
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Developer-Doaa_Oukal-blueviolet?style=for-the-badge&logo=github](https://img.shields.io/badge/Developer-Doaa_Oukal-blueviolet?style=for-the-badge\&logo=github)" />   \<br>\<br>   \<strong>Doaa Oukal\</strong>   \<br>   💻 Software Development Student   \<br>\<br>   \<a href="[https://github.com/doaaoukal](https://github.com/doaaoukal)">     \<img src="[https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge\&logo=github\&logoColor=white)" />   \</a>   \<a href="[https://github.com/doaaoukal/TaskManager](https://github.com/doaaoukal/TaskManager)">     \<img src="[https://img.shields.io/badge/Project-Repository-2EA44F?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/Project-Repository-2EA44F?style=for-the-badge\&logo=github\&logoColor=white)" />   \</a> \</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Developer-Doaa_Oukal-blueviolet?style=for-the-badge&logo=github](https://img.shields.io/badge/Developer-Doaa_Oukal-blueviolet?style=for-the-badge\&logo=github)" alt="Developer Doaa Oukal" />   \<br>\<br>   \<strong>Doaa Oukal\</strong>   \<br>   💻 Software Development Student   \<br>\<br>   \<a href="[https://github.com/doaaoukal](https://github.com/doaaoukal)">     \<img src="[https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub Profile" />   \</a>   \<a href="[https://github.com/doaaoukal/TaskManager](https://github.com/doaaoukal/TaskManager)">     \<img src="[https://img.shields.io/badge/Project-Repository-2EA44F?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/Project-Repository-2EA44F?style=for-the-badge\&logo=github\&logoColor=white)" alt="Project Repository" />   \</a> \</p>
 
 ---
 
