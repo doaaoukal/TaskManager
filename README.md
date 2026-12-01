@@ -1,18 +1,19 @@
+
 # 🚀 Task Manager – Dockerized Application
 
-\<p align="center">
-&#x20; \<strong>A Task Management Web Application built with Laravel, Go, and Docker.\</strong>
-&#x20; \<br>
-&#x20; A containerized application demonstrating REST API integration, multi-container orchestration, and CI/CD automation.
-\</p>
+<p align="center">
+  <strong>A Task Management Web Application built with Laravel, Go, and Docker.</strong>
+  <br>
+  A containerized application demonstrating REST API integration, multi-container orchestration, and CI/CD automation.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Laravel-Framework-FF2D20?style=for-the-badge&logo=laravel&logoColor=white](https://img.shields.io/badge/Laravel-Framework-FF2D20?style=for-the-badge\&logo=laravel\&logoColor=white)" alt="Laravel" />
-&#x20; \<img src="[https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white](https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge\&logo=php\&logoColor=white)" alt="PHP" />
-&#x20; \<img src="[https://img.shields.io/badge/Go-Backend-00ADD8?style=for-the-badge&logo=go&logoColor=white](https://img.shields.io/badge/Go-Backend-00ADD8?style=for-the-badge\&logo=go\&logoColor=white)" alt="Go" />
-&#x20; \<img src="[https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)" alt="Docker" />
-&#x20; \<img src="[https://img.shields.io/badge/GitHub_Actions-CI/CD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white](https://img.shields.io/badge/GitHub_Actions-CI/CD-2088FF?style=for-the-badge\&logo=githubactions\&logoColor=white)" alt="GitHub Actions" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-Framework-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" />
+  <img src="https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/Go-Backend-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-CI/CD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+</p>
 
 ---
 
@@ -57,26 +58,26 @@ The entire application is containerized using **Docker** and orchestrated with *
 
 ## 🛠️ Technology Stack
 
-| Technology        | Purpose                |
-| ----------------- | ---------------------- |
-| 🖥️ Laravel       | Web application        |
-| 🐘 PHP 8.4        | Application runtime    |
-| 🐹 Go             | REST API backend       |
-| 🗄️ SQLite        | Laravel database       |
-| 🌐 Nginx          | Web server             |
-| 🐳 Docker         | Containerization       |
-| 📦 Docker Compose | Service orchestration  |
+| Technology | Purpose |
+|---|---|
+| 🖥️ Laravel | Web application |
+| 🐘 PHP 8.4 | Application runtime |
+| 🐹 Go | REST API backend |
+| 🗄️ SQLite | Laravel database |
+| 🌐 Nginx | Web server |
+| 🐳 Docker | Containerization |
+| 📦 Docker Compose | Service orchestration |
 | ⚙️ GitHub Actions | Continuous Integration |
 
 ## 🏗️ Architecture
 
 The application consists of three main services:
 
-| Service         | Responsibility                                            |
-| --------------- | --------------------------------------------------------- |
+| Service | Responsibility |
+|---|---|
 | 🖥️ Laravel App | Handles the web application and task management interface |
-| 🐹 Go Backend   | Provides REST API endpoints for task operations           |
-| 🌐 Nginx        | Serves the Laravel application through HTTP               |
+| 🐹 Go Backend | Provides REST API endpoints for task operations |
+| 🌐 Nginx | Serves the Laravel application through HTTP |
 
 ### 🔄 Application Workflow
 
@@ -155,11 +156,11 @@ docker compose up -d --build
 
 Once all containers are running, open your browser:
 
-| Service                | URL                                                          |
-| ---------------------- | ------------------------------------------------------------ |
-| 🌐 Laravel Application | [http://localhost:8000](http://localhost:8000)               |
-| 🐹 Go REST API         | [http://localhost:8081](http://localhost:8081)               |
-| ❤️ API Health Check    | [http://localhost:8081/health](http://localhost:8081/health) |
+| Service | URL |
+|---|---|
+| 🌐 Laravel Application | http://localhost:8000 |
+| 🐹 Go REST API | http://localhost:8081 |
+| ❤️ API Health Check | http://localhost:8081/health |
 
 ## 🐳 Docker Features
 
@@ -176,16 +177,16 @@ This project demonstrates several Docker concepts:
 
 The project includes a Makefile to simplify common Docker operations.
 
-| Command        | Description                      |
-| -------------- | -------------------------------- |
-| `make up`      | ▶️ Start all services            |
-| `make down`    | ⏹️ Stop all services             |
-| `make restart` | 🔄 Restart services              |
-| `make build`   | 🏗️ Build Docker images          |
-| `make logs`    | 📋 Display service logs          |
-| `make ps`      | 🔍 Show running containers       |
-| `make test`    | 🧪 Run Go backend tests          |
-| `make clean`   | 🧹 Remove containers and volumes |
+| Command | Description |
+|---|---|
+| `make up` | ▶️ Start all services |
+| `make down` | ⏹️ Stop all services |
+| `make restart` | 🔄 Restart services |
+| `make build` | 🏗️ Build Docker images |
+| `make logs` | 📋 Display service logs |
+| `make ps` | 🔍 Show running containers |
+| `make test` | 🧪 Run Go backend tests |
+| `make clean` | 🧹 Remove containers and volumes |
 
 > ⚠️ **Warning:** `make clean` removes Docker volumes and persistent application data.
 
@@ -193,13 +194,13 @@ The project includes a Makefile to simplify common Docker operations.
 
 The Go backend provides the following REST API endpoints:
 
-| Method   | Endpoint      | Description                |
-| -------- | ------------- | -------------------------- |
-| `GET`    | `/tasks`      | 📋 Retrieve all tasks      |
-| `POST`   | `/tasks`      | ➕ Create a new task        |
-| `PUT`    | `/tasks/{id}` | ✏️ Update an existing task |
-| `DELETE` | `/tasks/{id}` | 🗑️ Delete a task          |
-| `GET`    | `/health`     | ❤️ Check API health        |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/tasks` | 📋 Retrieve all tasks |
+| `POST` | `/tasks` | ➕ Create a new task |
+| `PUT` | `/tasks/{id}` | ✏️ Update an existing task |
+| `DELETE` | `/tasks/{id}` | 🗑️ Delete a task |
+| `GET` | `/health` | ❤️ Check API health |
 
 ## 🔄 Continuous Integration
 
@@ -252,21 +253,21 @@ The Task Manager application was successfully deployed to an **AWS EC2 virtual m
 
 The application is publicly accessible at:
 
-[**http://13.48.27.213:8000/tasks**](http://13.48.27.213:8000/tasks)
+**[http://13.48.27.213:8000/tasks](http://13.48.27.213:8000/tasks)**
 
 ### 🖥️ Deployment Environment
 
-| Component        | Details                   |
-| ---------------- | ------------------------- |
-| Cloud Provider   | Amazon Web Services (AWS) |
-| Service          | Amazon EC2                |
-| Instance Name    | TaskManager-Server        |
-| Instance Type    | t3.micro                  |
-| Region           | Stockholm (eu-north-1)    |
-| Operating System | Ubuntu 24.04 LTS          |
-| Containerization | Docker                    |
-| Orchestration    | Docker Compose            |
-| Web Server       | Nginx                     |
+| Component | Details |
+|---|---|
+| Cloud Provider | Amazon Web Services (AWS) |
+| Service | Amazon EC2 |
+| Instance Name | TaskManager-Server |
+| Instance Type | t3.micro |
+| Region | Stockholm (eu-north-1) |
+| Operating System | Ubuntu 24.04 LTS |
+| Containerization | Docker |
+| Orchestration | Docker Compose |
+| Web Server | Nginx |
 
 ### 🚀 Deployment Process
 
@@ -310,10 +311,23 @@ The screenshots include:
 
 ## 👩‍💻 Author
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Developer-Doaa_Oukal-blueviolet?style=for-the-badge&logo=github](https://img.shields.io/badge/Developer-Doaa_Oukal-blueviolet?style=for-the-badge\&logo=github)" alt="Developer Doaa Oukal" />   \<br>\<br>   \<strong>Doaa Oukal\</strong>   \<br>   💻 Software Development Student   \<br>\<br>   \<a href="[https://github.com/doaaoukal](https://github.com/doaaoukal)">     \<img src="[https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub Profile" />   \</a>   \<a href="[https://github.com/doaaoukal/TaskManager](https://github.com/doaaoukal/TaskManager)">     \<img src="[https://img.shields.io/badge/Project-Repository-2EA44F?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/Project-Repository-2EA44F?style=for-the-badge\&logo=github\&logoColor=white)" alt="Project Repository" />   \</a> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Developer-Doaa_Oukal-blueviolet?style=for-the-badge&logo=github" alt="Developer Doaa Oukal" />
+  <br><br>
+  <strong>Doaa Oukal</strong>
+  <br>
+  💻 Software Development Student
+  <br><br>
+  <a href="https://github.com/doaaoukal">
+    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
+  </a>
+  <a href="https://github.com/doaaoukal/TaskManager">
+    <img src="https://img.shields.io/badge/Project-Repository-2EA44F?style=for-the-badge&logo=github&logoColor=white" alt="Project Repository" />
+  </a>
+</p>
 
 ---
 
-\<p align="center">
-&#x20; 💙 \<strong>Built with Laravel, Go, and Docker\</strong>
-\</p>
+<p align="center">
+  💙 <strong>Built with Laravel, Go, and Docker</strong>
+</p>
