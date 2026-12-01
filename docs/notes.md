@@ -54,4 +54,6 @@ The production deployment was completed successfully.
 - Public application access: Verified.
 - Task management operations: Tested successfully.
 
-The deployment provided practical experience with VPS configuration, Docker-based production environments, container management, and troubleshooting.
+The deployment provided practical experience in cloud computing, Linux server administration, Docker containerization, application deployment, and troubleshooting.
+
+All main application services were successfully deployed and verified on the AWS EC2 instance.
