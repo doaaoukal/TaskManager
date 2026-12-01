@@ -1,112 +1,57 @@
-# Development Notes
+## 11. Production Deployment
 
-## 1. Project Overview
+The Task Manager application was successfully deployed to an AWS EC2 virtual machine running Ubuntu 24.04 LTS.
 
-Task Manager is a web-based task management application built using Laravel and a Go REST API.
+The deployment process included:
 
-The Laravel application provides the user interface and communicates with the Go backend to perform task management operations.
+- Connecting to the EC2 instance remotely using SSH.
+- Installing and verifying Git, Docker, and Docker Compose.
+- Cloning the TaskManager repository onto the VPS.
+- Building the application Docker images.
+- Starting the application services using Docker Compose.
+- Verifying that the Laravel, Go Backend, and Nginx containers were running.
+- Accessing the application through the EC2 public IP address.
 
-## 2. Technology Stack
+**Production URL:**
 
-- **Laravel:** Web application and user interface.
-- **PHP:** Backend application logic.
-- **Go:** REST API service.
-- **SQLite:** Database for Laravel.
-- **Docker:** Containerization and deployment.
-- **Docker Compose:** Multi-container orchestration.
-- **Nginx:** Web server and reverse proxy.
-- **Git and GitHub:** Version control and collaboration.
-- **GitHub Actions:** Continuous Integration (CI).
+http://13.48.27.213:8000/tasks
 
-## 3. Docker Implementation
+## 12. Deployment Challenges and Solutions
 
-The project uses separate Docker containers for:
+During the production deployment process, several challenges were encountered:
 
-- Laravel application running with PHP-FPM.
-- Nginx web server.
-- Go REST API backend.
+### 12.1 Limited Server Memory
 
-Docker Compose manages the services, networking, dependencies, and persistent volumes.
+The EC2 instance had limited available RAM. The host MySQL service was consuming memory even though the Task Manager application uses SQLite.
 
-The Go backend includes a health check endpoint at `/health`.
+**Solution:** The unused host MySQL service was stopped to free memory and allow the Docker containers to run more reliably.
 
-## 4. Multi-Stage Docker Build
+### 12.2 Docker Container Issues
 
-The Laravel Dockerfile uses multiple stages:
+Some containers stopped unexpectedly during the deployment process.
 
-1. **Frontend Stage:** Installs Node.js dependencies and builds frontend assets.
-2. **Vendor Stage:** Installs PHP dependencies using Composer.
-3. **Application Stage:** Builds the final PHP-FPM application image.
+**Solution:** Docker Compose was used to inspect container status, restart services, and check logs to identify possible issues.
 
-The Go backend Dockerfile also uses a multi-stage build to produce a lightweight runtime image.
+### 12.3 Laravel Artisan Commands
 
-## 5. Additional Docker Features
+Running Laravel Artisan commands directly on the VPS host resulted in errors because the Laravel dependencies were installed inside the application container.
 
-The following features were implemented:
+**Solution:** Artisan commands were executed inside the Laravel Docker container using Docker Compose.
 
-- Docker Compose for managing multiple services.
-- Multi-stage Docker builds.
-- Health checks for the Go API.
-- Persistent Docker volumes for SQLite data and public assets.
-- `.dockerignore` to reduce the Docker build context.
-- Environment variables for service configuration.
+### 12.4 Deployment Verification
 
-## 6. Makefile Commands
+After starting the services, it was necessary to verify that the application was accessible and functioning correctly.
 
-The project includes a Makefile to simplify common development tasks.
+**Solution:** The container status was checked using Docker Compose, and the application was tested through its public EC2 URL. Adding, editing, and deleting tasks were also tested successfully.
 
-| Command | Description |
-|---|---|
-| `make up` | Start all services |
-| `make down` | Stop all services |
-| `make restart` | Restart services |
-| `make build` | Build Docker images |
-| `make logs` | Display service logs |
-| `make ps` | Show running containers |
-| `make test` | Run Go backend tests |
-| `make clean` | Remove containers and volumes |
+## 13. Final Deployment Status
 
-**Note:** `make clean` removes Docker volumes, including persistent application data.
+The production deployment was completed successfully.
 
-## 7. GitHub Actions CI
+- Laravel application: Running.
+- Go Backend API: Running and healthy.
+- Nginx web server: Running.
+- Public application access: Verified.
+- Task management operations: Tested successfully.
 
-A GitHub Actions workflow was configured to automate project checks.
-
-The workflow includes:
-
-- Laravel dependency installation and frontend asset build.
-- Go backend test execution.
-
-Both CI jobs completed successfully.
-
-## 8. Git Workflow
-
-The project follows a feature-branch workflow.
-
-- `master`: Main branch.
-- `feature/docker`: Docker implementation branch.
-
-Changes are committed with descriptive commit messages and pushed to GitHub through the feature branch.
-
-A Pull Request was created to propose merging the Docker implementation into the main branch.
-
-## 9. Testing and Verification
-
-The following checks were performed:
-
-- Successfully built Docker images.
-- Started the application using Docker Compose.
-- Verified that the Laravel application was accessible through the browser.
-- Verified communication between Laravel and the Go API.
-- Tested adding, editing, and deleting tasks.
-- Verified the Go API health check.
-- Executed the Go test command successfully.
-- Verified successful GitHub Actions workflow execution.
-
-**Note:** The Go test command completed successfully, but no Go test files were present at the time of verification.
-
-## 10. Important Notes
-
-- The Go backend currently stores tasks in memory. Its task data is reset when the backend container restarts.
-- Laravel uses SQLite with a persistent Docker volume.
-- The application uses environment variables to configure service connections.
+The deployment provided practical experience with VPS configuration, Docker-based production environments, container management, and troubleshooting.
